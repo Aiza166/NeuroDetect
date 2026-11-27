@@ -1,8 +1,9 @@
-# 🧠 NeuroDetect – Parkinson’s Disease Detection
+# NeuroDetect: auditing a Parkinson's classifier for target leakage
 
-An end-to-end machine learning pipeline — data preparation, training,
-evaluation, and inference — demonstrated on a Parkinson's disease
-classification task.
+A Parkinson's classifier on a public clinical dataset reached ROC-AUC 0.91.
+This repo shows why that number is not real, and what the model can do without
+the leaked features. It is built as an end-to-end machine learning pipeline:
+data preparation, training, evaluation and inference.
 
 > ## ⚠️ Disclaimer
 >
@@ -111,7 +112,7 @@ act 1       28     233          act 1       43     218          act 1        8  
 
 ### Interpretation
 
-**Your leakage concern is confirmed.** Three of 32 features carry most of the
+**The leakage is confirmed.** Three of 32 features carry most of the
 model's discriminative power. Removing them costs 17.5 ROC-AUC points and
 leaves accuracy at 0.6912 against a 0.6200 majority baseline — the honest,
 non-clinical-assessment signal in this dataset is thin.
@@ -308,9 +309,4 @@ Ideas, not commitments:
   method is sound; the data is what limits any conclusion here.
 - Regenerate `data/processed/parkinsons_clean.csv` without the pre-split
   scaling, and update notebook cell 5 to match.
-
-> The previous version of this section listed audio-based detection from voice
-> samples. That was carried over from confusion with the UCI Parkinson's *voice*
-> dataset — this dataset has never contained a voice measurement. See
-> [`ANALYSIS.md`](ANALYSIS.md) §8.
 
