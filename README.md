@@ -5,7 +5,7 @@ This repo shows why that number is not real, and what the model can do without
 the leaked features. It is built as an end-to-end machine learning pipeline:
 data preparation, training, evaluation and inference.
 
-> ## ⚠️ Disclaimer
+> ## Disclaimer
 >
 > **This is a pipeline and methodology demonstration on synthetic data. It is
 > not a diagnostic tool, not a screening tool, and not for clinical use.**
@@ -18,14 +18,16 @@ data preparation, training, evaluation and inference.
 >
 > No output of this project should inform any medical decision.
 
+![ROC-AUC by feature set: 0.912 with all features, 0.737 without the clinical scores, 0.530 without motor signs; chance is 0.5](docs/leakage-chart.png)
 
-## 📁 Dataset
+
+## Dataset
 
 - **Target**: `Diagnosis` (binary: 0 or 1) — 2,105 rows × 35 columns, no missing values
 - **Class balance**: 1,304 positive (61.95%) / 801 negative (38.05%) → majority-class baseline accuracy **0.6195**
 - **Features**: 32, after dropping `PatientID` and `DoctorInCharge`. Age, Gender, Sleep Quality, BMI, Family History, UPDRS, MoCA, Functional Assessment, and more.
 
-### ⚠️ Source availability
+### Source availability
 
 The Kaggle dataset originally cited in this README
 (`nidaguler/parkinsons-dataset`) **is no longer available — the URL returns
@@ -39,7 +41,7 @@ Note that `download_data.py` actually references a *different* slug,
 That publisher distributes **explicitly synthetic** datasets, which is
 consistent with the synthetic-data findings below.
 
-### ⚠️ This dataset is synthetic
+### This dataset is synthetic
 
 Statistical screening ([`analysis/eda_leakage.py`](analysis/eda_leakage.py))
 shows this is generated data, not real patient records:
@@ -59,7 +61,7 @@ clinical data. **Treat all metrics below as a pipeline demonstration, not as
 evidence of clinical validity.**
 
 
-## 🎯 Target leakage: UPDRS / MoCA / Functional Assessment
+## Target leakage: UPDRS / MoCA / Functional Assessment
 
 UPDRS and MoCA are clinical assessment instruments *for Parkinson's* — a
 clinician's score is downstream of the diagnosis, so using them as features
@@ -137,7 +139,7 @@ python analysis/leakage_experiment.py
 ```
 
 
-## 🛠️ Preprocessing
+## Preprocessing
 
 Order matters here, and it is enforced in
 [`src/data_pipeline/preprocess_data.py`](src/data_pipeline/preprocess_data.py):
@@ -159,7 +161,7 @@ Order matters here, and it is enforced in
 > being expensive.
 
 
-## 🤖 Model
+## Model
 
 - **Algorithm**: Deep Neural Network (Keras Sequential)
 - **Framework**: TensorFlow 2.21 + Keras
@@ -177,7 +179,7 @@ Order matters here, and it is enforced in
 See [`models/README.md`](models/README.md) for which file to use and why.
 
 
-## 🧪 Prediction Script
+## Prediction Script
 
 [`src/predict_single.py`](src/predict_single.py) runs single-patient inference.
 It defaults to the honest model and prints a synthetic-data warning on every
@@ -194,7 +196,7 @@ python src/predict_single.py --model leaky   # documented baseline, warns loudly
 the held-out test set.
 
 
-## 📎 Run Locally
+## Run Locally
 
 ```bash
 git clone https://github.com/Aiza166/NeuroDetect.git
@@ -229,7 +231,7 @@ python analysis/leakage_experiment.py
 ```
 
 
-## 📂 Project Structure
+## Project Structure
 
 ```bash
 NeuroDetect/
@@ -279,7 +281,7 @@ NeuroDetect/
 
 
 
-## 📦 Requirements
+## Requirements
 
 Verified on Python 3.13.5. These are the versions that actually reproduce the
 numbers in this README and in `ANALYSIS.md`:
@@ -298,7 +300,7 @@ pip install -r requirements.txt
 ```
 
 
-## 🔍 Possible Next Steps
+## Possible Next Steps
 
 Ideas, not commitments:
 
